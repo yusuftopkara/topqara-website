@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Araba Vakti case study: a self-updating car price platform | topqara</title>
+  <meta name="description" content="How we built Araba Vakti, which reads the prices, campaigns and specs of 340+ new cars sold in Turkey from the brands' official lists twice a day: data pipeline, comparisons, calculators and an open dataset.">
+  <link rel="canonical" href="https://topqara.dev/araba-vakti-en.html">
+  <link rel="alternate" hreflang="tr" href="https://topqara.dev/araba-vakti.html">
+  <link rel="alternate" hreflang="en" href="https://topqara.dev/araba-vakti-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://topqara.dev/araba-vakti.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://topqara.dev/araba-vakti-en.html">
+  <meta property="og:title" content="Araba Vakti: a self-updating car price platform">
+  <meta property="og:description" content="How we built a comparison site that reads the official price lists of 40+ car brands twice a day.">
+  <meta property="og:image" content="https://topqara.dev/topqara-assets/vaka-arabavakti.jpg">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/jpeg" href="topqara-assets/logo-circle.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Araba Vakti: a self-updating car price platform",
+    "inLanguage": "en",
+    "datePublished": "2026-12-10",
+    "image": "https://topqara.dev/topqara-assets/vaka-arabavakti.jpg",
+    "author": { "@type": "Organization", "name": "topqara", "url": "https://topqara.dev" },
+    "publisher": { "@type": "Organization", "name": "topqara", "logo": { "@type": "ImageObject", "url": "https://topqara.dev/topqara-assets/logo-circle.jpg" } },
+    "about": { "@type": "WebSite", "name": "Araba Vakti", "url": "https://arabavakti.com" }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --black:#050505; --panel:#0d0d0d; --line:rgba(255,255,255,.08); --gold:#d4af37; --gold-light:#f4d03f; --white:#fff; --gray:#9a9a9a; --gray-light:#d6d6d6; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Inter',sans-serif; background:var(--black); color:var(--gray-light); line-height:1.7; }
+    a { color:var(--gold); }
+    h1,h2,h3 { font-family:'Space Grotesk',sans-serif; color:var(--white); line-height:1.2; }
+    .wrap { max-width:1080px; margin:0 auto; padding:0 1.5rem; }
+    .narrow { max-width:760px; }
+    header.top { border-bottom:1px solid var(--line); }
+    header.top .wrap { display:flex; align-items:center; justify-content:space-between; gap:1rem; height:72px; }
+    .brand { display:flex; align-items:center; gap:.6rem; text-decoration:none; color:var(--white); font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:1.15rem; }
+    .brand img { width:36px; height:36px; border-radius:50%; object-fit:cover; }
+    .top-links { display:flex; align-items:center; gap:1.25rem; font-size:.9rem; }
+    .top-links a { color:var(--gray-light); text-decoration:none; }
+    .top-links a:hover { color:var(--gold); }
+    .lang { display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; }
+    .lang a, .lang span { padding:.25rem .7rem; font-size:.8rem; font-weight:600; }
+    .lang span { background:var(--gold); color:#111; }
+    .crumb { font-size:.85rem; color:var(--gray); padding-top:2.5rem; }
+    .crumb a { color:var(--gray); text-decoration:none; }
+    .hero { padding:1.25rem 0 2.5rem; }
+    .eyebrow { display:inline-block; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:1rem; }
+    .hero h1 { font-size:clamp(2rem,4.6vw,3.3rem); max-width:900px; }
+    .hero p.lead { font-size:1.15rem; max-width:760px; margin-top:1.25rem; color:var(--gray-light); }
+    .meta { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-top:2rem; }
+    .meta div { background:var(--panel); padding:1rem 1.2rem; }
+    .meta dt { font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; color:var(--gray); }
+    .meta dd { color:var(--white); font-weight:500; margin-top:.2rem; font-size:.95rem; }
+    figure.shot { margin:2.5rem 0 0; border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+    figure.shot img { display:block; width:100%; height:auto; }
+    figure.shot figcaption { font-size:.85rem; color:var(--gray); padding:.75rem 1rem; background:var(--panel); border-top:1px solid var(--line); }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin:3rem 0 1rem; }
+    .stat { border-left:2px solid var(--gold); padding-left:1rem; }
+    .stat b { display:block; font-family:'Space Grotesk',sans-serif; font-size:2rem; color:var(--white); line-height:1.1; }
+    .stat span { font-size:.9rem; color:var(--gray); }
+    .stats-note { font-size:.8rem; color:var(--gray); margin-bottom:1rem; }
+    section.block { padding:2.75rem 0; border-top:1px solid var(--line); }
+    section.block h2 { font-size:1.6rem; margin-bottom:1rem; }
+    section.block p { margin-bottom:1rem; }
+    section.block ul { margin:0 0 1rem 1.2rem; }
+    section.block li { margin-bottom:.5rem; }
+    section.block li strong, section.block p strong { color:var(--white); font-weight:600; }
+    .features { display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; margin-top:1.25rem; }
+    .feature { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:1.25rem 1.35rem; }
+    .feature h3 { font-size:1.05rem; margin-bottom:.4rem; }
+    .feature p { font-size:.95rem; margin:0; color:var(--gray-light); }
+    .stack { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.5rem; }
+    .stack span { border:1px solid rgba(212,175,55,.35); color:var(--gold-light); border-radius:999px; padding:.3rem .8rem; font-size:.85rem; }
+    .cta { margin:3rem 0 4rem; padding:2.25rem; border:1px solid rgba(212,175,55,.35); border-radius:18px; background:linear-gradient(145deg,rgba(212,175,55,.08),rgba(184,134,11,.03)); }
+    .cta h2 { font-size:1.5rem; margin-bottom:.6rem; }
+    .cta .buttons { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.25rem; }
+    .btn { display:inline-block; padding:.8rem 1.4rem; border-radius:10px; font-weight:600; text-decoration:none; }
+    .btn-gold { background:linear-gradient(135deg,var(--gold),var(--gold-light)); color:#111; }
+    .btn-line { border:1px solid var(--line); color:var(--white); }
+    footer { border-top:1px solid var(--line); padding:2rem 0 2.5rem; font-size:.85rem; color:var(--gray); }
+    footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; }
+    footer a { color:var(--gray); text-decoration:none; margin-left:1rem; }
+    @media (max-width:820px) {
+      .meta, .stats { grid-template-columns:repeat(2,1fr); }
+      .features { grid-template-columns:1fr; }
+      .top-links a.hide-sm { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="topqara-assets/logo-circle.jpg" alt="">topqara</a>
+      <nav class="top-links">
+        <a class="hide-sm" href="/#references">Work</a>
+        <a class="hide-sm" href="/#contact">Contact</a>
+        <div class="lang"><a href="/araba-vakti.html" hreflang="tr" lang="tr">TR</a><span>EN</span></div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <p class="crumb"><a href="/">topqara</a> / <a href="/#references">Work</a> / Araba Vakti</p>
+
+      <div class="hero">
+        <span class="eyebrow">Case study · Data platform</span>
+        <h1>Araba Vakti: a car comparison platform that keeps its own prices, campaigns and specs up to date</h1>
+        <p class="lead">Someone buying a new car in Turkey visits the brand's site for the price, the brochure for the specs and separate calculators for taxes and loans. Araba Vakti brings all of this together, and its data is read automatically from the brands' official sources rather than typed in by hand.</p>
+
+        <dl class="meta">
+          <div><dt>Project</dt><dd>topqara's own product</dd></div>
+          <div><dt>Launched</dt><dd>October 2026</dd></div>
+          <div><dt>Scope</dt><dd>Design, code, data, hosting</dd></div>
+          <div><dt>Live site</dt><dd><a href="https://arabavakti.com" target="_blank" rel="noopener">arabavakti.com</a></dd></div>
+        </dl>
+
+        <figure class="shot">
+          <img src="topqara-assets/vaka-arabavakti.jpg" width="1460" height="730" alt="Araba Vakti home page: model search and a price and spec comparison of two frequently compared cars">
+          <figcaption>Home page: search, campaign prices and frequently compared models.</figcaption>
+        </figure>
+
+        <div class="stats">
+          <div class="stat"><b>41</b><span>brands</span></div>
+          <div class="stat"><b>340+</b><span>models</span></div>
+          <div class="stat"><b>1,200+</b><span>versions and prices</span></div>
+          <div class="stat"><b>2×</b><span>automatic updates a day</span></div>
+        </div>
+        <p class="stats-note">Figures taken from the site's open data file on 10 December 2026.</p>
+      </div>
+    </div>
+
+    <div class="wrap narrow">
+      <section class="block">
+        <h2>The problem: scattered data that changes every month</h2>
+        <p>Brands update their price lists every month, sometimes several times a month, and each in its own format: some publish PDFs, some show a table on a web page, others use XML or a pricing app. Campaigns live on separate pages and specs in brochures.</p>
+        <p>Following forty brands by hand is error-prone and cannot be sustained. The goal was clear from day one: <strong>no data is entered by hand</strong>, and every number rests on an official source that is shown to the reader.</p>
+      </section>
+
+      <section class="block">
+        <h2>The solution: one reader per brand and a data job that runs twice a day</h2>
+        <ul>
+          <li><strong>Brand readers.</strong> We wrote a separate reader for each brand that understands its format. Price lists, campaign pages and brochures are read as published and mapped into one shared data model.</li>
+          <li><strong>Scheduled data job.</strong> The readers run on the server twice a day. Every price change is recorded, so each version builds up its own price history.</li>
+          <li><strong>Flag problems instead of failing silently.</strong> If a source comes back empty for a while, such as a month-end "list being updated" page, the job does not overwrite the correct prices it already has. The case goes to a review queue and closes by itself once the source is back.</li>
+          <li><strong>Restricted sources.</strong> A few sources that cannot be read from a server are captured by a scheduled browser run twice a month and processed the same way.</li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>The product: from data to a decision</h2>
+        <p>The collected data is turned into pages built around the questions a car buyer actually asks.</p>
+        <div class="features">
+          <div class="feature"><h3>Model pages</h3><p>Price, campaigns, trim differences, specs and price history on one page.</p></div>
+          <div class="feature"><h3>"X or Y?" comparisons</h3><p>Permanent comparison pages that show only the rows where two models differ.</p></div>
+          <div class="feature"><h3>Calculators</h3><p>Annual vehicle tax, special consumption tax, motor insurance caps for all 81 provinces, car loans and yearly running cost, all from official tariffs and tables.</p></div>
+          <div class="feature"><h3>Owner reviews and logbook</h3><p>Ratings, real fuel consumption and fault reports from actual owners. No invented reviews and none copied from other sites.</p></div>
+          <div class="feature"><h3>Embeddable price box</h3><p>Blogs and dealer sites can add a model's current price list to their own pages with a single line of code.</p></div>
+          <div class="feature"><h3>Open dataset</h3><p>The full price list is published every week on <a href="https://github.com/arabavakti/turkiye-sifir-arac-fiyatlari" target="_blank" rel="noopener">GitHub</a> and <a href="https://www.kaggle.com/datasets/arabavakti/turkey-new-car-prices-weekly" target="_blank" rel="noopener">Kaggle</a> under the CC BY 4.0 licence.</p></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Principles</h2>
+        <ul>
+          <li>Every number on the site has a known source, shown to the reader.</li>
+          <li>Scores, rankings and comparisons are never sold. If a paid placement is ever added, it is clearly labelled "Sponsored".</li>
+          <li>Only the data that is needed is kept in server memory, which keeps hosting costs low.</li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Tech stack</h2>
+        <div class="stack">
+          <span>Next.js (App Router)</span><span>TypeScript</span><span>PostgreSQL</span><span>Prisma</span><span>Tailwind CSS</span><span>Railway (web + scheduled job)</span><span>Cloudflare</span><span>GitHub Actions</span>
+        </div>
+        <p style="margin-top:1.25rem">The web app and the data job share one codebase and run as separate services. Pages carry structured data (schema.org) for search engines and AI search tools.</p>
+      </section>
+
+      <div class="cta">
+        <h2>Is your data scattered too?</h2>
+        <p>Price lists, stock, tariffs or listings: we build systems that collect data from different sources automatically and present it clearly.</p>
+        <div class="buttons">
+          <a class="btn btn-gold" href="/#contact">Tell us about your project</a>
+          <a class="btn btn-line" href="https://arabavakti.com" target="_blank" rel="noopener">Visit Araba Vakti ↗</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 topqara</span>
+      <span><a href="/gizlilik-politikasi.html">Privacy Policy</a><a href="/cerez-politikasi.html">Cookie Policy</a><a href="/kvkk-aydinlatma.html">GDPR</a></span>
+    </div>
+  </footer>
+</body>
+</html>

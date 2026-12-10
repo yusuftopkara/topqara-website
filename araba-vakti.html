@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Araba Vakti vaka çalışması: kendini güncelleyen araç fiyat platformu | topqara</title>
+  <meta name="description" content="Türkiye'de satılan 340'tan fazla sıfır aracın fiyatını, kampanyasını ve teknik değerlerini markaların resmî listelerinden günde iki kez okuyan Araba Vakti'yi nasıl kurduk: veri altyapısı, karşılaştırma, hesaplayıcılar ve açık veri seti.">
+  <link rel="canonical" href="https://topqara.dev/araba-vakti.html">
+  <link rel="alternate" hreflang="tr" href="https://topqara.dev/araba-vakti.html">
+  <link rel="alternate" hreflang="en" href="https://topqara.dev/araba-vakti-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://topqara.dev/araba-vakti.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://topqara.dev/araba-vakti.html">
+  <meta property="og:title" content="Araba Vakti: kendini güncelleyen araç fiyat platformu">
+  <meta property="og:description" content="40'tan fazla markanın resmî fiyat listesini günde iki kez okuyan karşılaştırma sitesini nasıl kurduk.">
+  <meta property="og:image" content="https://topqara.dev/topqara-assets/vaka-arabavakti.jpg">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/jpeg" href="topqara-assets/logo-circle.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Araba Vakti: kendini güncelleyen araç fiyat platformu",
+    "inLanguage": "tr",
+    "datePublished": "2026-12-10",
+    "image": "https://topqara.dev/topqara-assets/vaka-arabavakti.jpg",
+    "author": { "@type": "Organization", "name": "topqara", "url": "https://topqara.dev" },
+    "publisher": { "@type": "Organization", "name": "topqara", "logo": { "@type": "ImageObject", "url": "https://topqara.dev/topqara-assets/logo-circle.jpg" } },
+    "about": { "@type": "WebSite", "name": "Araba Vakti", "url": "https://arabavakti.com" }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --black:#050505; --panel:#0d0d0d; --line:rgba(255,255,255,.08); --gold:#d4af37; --gold-light:#f4d03f; --white:#fff; --gray:#9a9a9a; --gray-light:#d6d6d6; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Inter',sans-serif; background:var(--black); color:var(--gray-light); line-height:1.7; }
+    a { color:var(--gold); }
+    h1,h2,h3 { font-family:'Space Grotesk',sans-serif; color:var(--white); line-height:1.2; }
+    .wrap { max-width:1080px; margin:0 auto; padding:0 1.5rem; }
+    .narrow { max-width:760px; }
+    header.top { border-bottom:1px solid var(--line); }
+    header.top .wrap { display:flex; align-items:center; justify-content:space-between; gap:1rem; height:72px; }
+    .brand { display:flex; align-items:center; gap:.6rem; text-decoration:none; color:var(--white); font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:1.15rem; }
+    .brand img { width:36px; height:36px; border-radius:50%; object-fit:cover; }
+    .top-links { display:flex; align-items:center; gap:1.25rem; font-size:.9rem; }
+    .top-links a { color:var(--gray-light); text-decoration:none; }
+    .top-links a:hover { color:var(--gold); }
+    .lang { display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; }
+    .lang a, .lang span { padding:.25rem .7rem; font-size:.8rem; font-weight:600; }
+    .lang span { background:var(--gold); color:#111; }
+    .crumb { font-size:.85rem; color:var(--gray); padding-top:2.5rem; }
+    .crumb a { color:var(--gray); text-decoration:none; }
+    .hero { padding:1.25rem 0 2.5rem; }
+    .eyebrow { display:inline-block; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:1rem; }
+    .hero h1 { font-size:clamp(2rem,4.6vw,3.3rem); max-width:900px; }
+    .hero p.lead { font-size:1.15rem; max-width:760px; margin-top:1.25rem; color:var(--gray-light); }
+    .meta { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-top:2rem; }
+    .meta div { background:var(--panel); padding:1rem 1.2rem; }
+    .meta dt { font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; color:var(--gray); }
+    .meta dd { color:var(--white); font-weight:500; margin-top:.2rem; font-size:.95rem; }
+    figure.shot { margin:2.5rem 0 0; border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+    figure.shot img { display:block; width:100%; height:auto; }
+    figure.shot figcaption { font-size:.85rem; color:var(--gray); padding:.75rem 1rem; background:var(--panel); border-top:1px solid var(--line); }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin:3rem 0 1rem; }
+    .stat { border-left:2px solid var(--gold); padding-left:1rem; }
+    .stat b { display:block; font-family:'Space Grotesk',sans-serif; font-size:2rem; color:var(--white); line-height:1.1; }
+    .stat span { font-size:.9rem; color:var(--gray); }
+    .stats-note { font-size:.8rem; color:var(--gray); margin-bottom:1rem; }
+    section.block { padding:2.75rem 0; border-top:1px solid var(--line); }
+    section.block h2 { font-size:1.6rem; margin-bottom:1rem; }
+    section.block p { margin-bottom:1rem; }
+    section.block ul { margin:0 0 1rem 1.2rem; }
+    section.block li { margin-bottom:.5rem; }
+    section.block li strong, section.block p strong { color:var(--white); font-weight:600; }
+    .features { display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; margin-top:1.25rem; }
+    .feature { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:1.25rem 1.35rem; }
+    .feature h3 { font-size:1.05rem; margin-bottom:.4rem; }
+    .feature p { font-size:.95rem; margin:0; color:var(--gray-light); }
+    .stack { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.5rem; }
+    .stack span { border:1px solid rgba(212,175,55,.35); color:var(--gold-light); border-radius:999px; padding:.3rem .8rem; font-size:.85rem; }
+    .cta { margin:3rem 0 4rem; padding:2.25rem; border:1px solid rgba(212,175,55,.35); border-radius:18px; background:linear-gradient(145deg,rgba(212,175,55,.08),rgba(184,134,11,.03)); }
+    .cta h2 { font-size:1.5rem; margin-bottom:.6rem; }
+    .cta .buttons { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.25rem; }
+    .btn { display:inline-block; padding:.8rem 1.4rem; border-radius:10px; font-weight:600; text-decoration:none; }
+    .btn-gold { background:linear-gradient(135deg,var(--gold),var(--gold-light)); color:#111; }
+    .btn-line { border:1px solid var(--line); color:var(--white); }
+    footer { border-top:1px solid var(--line); padding:2rem 0 2.5rem; font-size:.85rem; color:var(--gray); }
+    footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; }
+    footer a { color:var(--gray); text-decoration:none; margin-left:1rem; }
+    @media (max-width:820px) {
+      .meta, .stats { grid-template-columns:repeat(2,1fr); }
+      .features { grid-template-columns:1fr; }
+      .top-links a.hide-sm { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="topqara-assets/logo-circle.jpg" alt="">topqara</a>
+      <nav class="top-links">
+        <a class="hide-sm" href="/#references">Referanslar</a>
+        <a class="hide-sm" href="/#contact">İletişim</a>
+        <div class="lang"><span>TR</span><a href="/araba-vakti-en.html" hreflang="en" lang="en">EN</a></div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <p class="crumb"><a href="/">topqara</a> / <a href="/#references">Referanslar</a> / Araba Vakti</p>
+
+      <div class="hero">
+        <span class="eyebrow">Vaka çalışması · Veri platformu</span>
+        <h1>Araba Vakti: fiyatını, kampanyasını ve teknik değerlerini kendi kendine güncelleyen araç karşılaştırma platformu</h1>
+        <p class="lead">Türkiye'de araba almak isteyen biri fiyat için marka sitesine, teknik değer için broşüre, vergi ve kredi için ayrı hesaplayıcılara gidiyor. Araba Vakti bunların hepsini tek yerde topluyor ve veriyi elle değil, markaların resmî kaynaklarından otomatik olarak okuyor.</p>
+
+        <dl class="meta">
+          <div><dt>Proje</dt><dd>topqara'nın kendi ürünü</dd></div>
+          <div><dt>Yayın</dt><dd>Ekim 2026</dd></div>
+          <div><dt>Kapsam</dt><dd>Tasarım, yazılım, veri, yayın</dd></div>
+          <div><dt>Canlı site</dt><dd><a href="https://arabavakti.com" target="_blank" rel="noopener">arabavakti.com</a></dd></div>
+        </dl>
+
+        <figure class="shot">
+          <img src="topqara-assets/vaka-arabavakti.jpg" width="1460" height="730" alt="Araba Vakti ana sayfası: model araması ve sık karşılaştırılan iki aracın fiyat ve özellik kıyası">
+          <figcaption>Ana sayfa: arama, kampanyalı fiyatlar ve sık karşılaştırılan modeller.</figcaption>
+        </figure>
+
+        <div class="stats">
+          <div class="stat"><b>41</b><span>marka</span></div>
+          <div class="stat"><b>340+</b><span>model</span></div>
+          <div class="stat"><b>1.200+</b><span>versiyon ve fiyat</span></div>
+          <div class="stat"><b>2×</b><span>günlük otomatik güncelleme</span></div>
+        </div>
+        <p class="stats-note">Sayılar 10 Aralık 2026 itibarıyla sitenin açık veri dosyasından alındı.</p>
+      </div>
+    </div>
+
+    <div class="wrap narrow">
+      <section class="block">
+        <h2>Sorun: veri dağınık ve her ay değişiyor</h2>
+        <p>Markalar fiyat listelerini her ay, bazen ay içinde birkaç kez güncelliyor. Bunu her biri kendi biçiminde yapıyor: kimi PDF yayımlıyor, kimi web sayfasında tablo gösteriyor, kimi XML ya da bir fiyat uygulaması kullanıyor. Kampanyalar ayrı sayfalarda, teknik değerler broşürlerde duruyor.</p>
+        <p>Kırk markayı elle takip etmek hem hata üretir hem de sürdürülemez. Hedefimiz baştan belliydi: <strong>siteye elle veri girilmeyecek</strong>, her sayı bir resmî kaynağa dayanacak ve kaynağı görünür olacak.</p>
+      </section>
+
+      <section class="block">
+        <h2>Çözüm: her marka için ayrı okuyucu, günde iki kez çalışan veri işi</h2>
+        <ul>
+          <li><strong>Marka okuyucuları.</strong> Her marka için o markanın biçimini anlayan ayrı bir okuyucu yazdık. Fiyat listesi, kampanya sayfası ve broşür kendi biçiminde okunuyor, tek ortak veri modeline çevriliyor.</li>
+          <li><strong>Zamanlanmış veri işi.</strong> Okuyucular günde iki kez sunucuda çalışıyor. Değişen her fiyat kaydediliyor, böylece her versiyonun fiyat geçmişi kendiliğinden oluşuyor.</li>
+          <li><strong>Bozulunca susmak yerine haber vermek.</strong> Bir kaynak geçici olarak boş gelirse, ay sonunda "liste güncelleniyor" sayfası gibi, veri işi eldeki doğru fiyatların üzerine yazmıyor. Durum bir kontrol kuyruğuna düşüyor, kaynak düzelince kayıt kendiliğinden kapanıyor.</li>
+          <li><strong>Erişimi kısıtlı kaynaklar.</strong> Sunucudan okunmasına izin vermeyen birkaç kaynak, ayda iki kez çalışan zamanlanmış bir tarayıcı turuyla kaydediliyor ve aynı yoldan işleniyor.</li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Ürün: veriden karara</h2>
+        <p>Toplanan veri, araç almak isteyen birinin sorduğu sorulara göre sayfalara dönüşüyor.</p>
+        <div class="features">
+          <div class="feature"><h3>Model sayfaları</h3><p>Fiyat, kampanya, donanım farkları, teknik değerler ve fiyat geçmişi tek sayfada.</p></div>
+          <div class="feature"><h3>"X mi Y mi?" karşılaştırmaları</h3><p>İki modelin yalnızca farklı olduğu satırları gösteren kalıcı karşılaştırma sayfaları.</p></div>
+          <div class="feature"><h3>Hesaplayıcılar</h3><p>MTV, ÖTV, 81 ilin trafik sigortası tavanı, taşıt kredisi ve yıllık masraf. Hepsi resmî tarife ve tablolarla.</p></div>
+          <div class="feature"><h3>Sahip yorumları ve Garajım</h3><p>Gerçek sahiplerin puanı, yakıt tüketimi ve arıza kayıtları. Uydurma ya da başka siteden kopyalanmış yorum yok.</p></div>
+          <div class="feature"><h3>Gömülebilir fiyat kutusu</h3><p>Bloglar ve bayi siteleri bir modelin güncel fiyat listesini tek satır kodla kendi sayfalarına ekleyebiliyor.</p></div>
+          <div class="feature"><h3>Açık veri seti</h3><p>Tüm fiyat listesi her hafta <a href="https://github.com/arabavakti/turkiye-sifir-arac-fiyatlari" target="_blank" rel="noopener">GitHub</a> ve <a href="https://www.kaggle.com/datasets/arabavakti/turkey-new-car-prices-weekly" target="_blank" rel="noopener">Kaggle</a> üzerinde CC BY 4.0 lisansıyla yayımlanıyor.</p></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>İlkeler</h2>
+        <ul>
+          <li>Sitedeki her sayının kaynağı belli ve kullanıcıya gösteriliyor.</li>
+          <li>Puanlar, sıralamalar ve karşılaştırmalar satılmıyor. Ücretli bir alan açılırsa açıkça "Sponsorlu" diye işaretleniyor.</li>
+          <li>Sunucu belleğinde yalnızca gereken veri tutuluyor. Bu, barındırma maliyetini düşük tutuyor.</li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Teknik altyapı</h2>
+        <div class="stack">
+          <span>Next.js (App Router)</span><span>TypeScript</span><span>PostgreSQL</span><span>Prisma</span><span>Tailwind CSS</span><span>Railway (web + zamanlanmış iş)</span><span>Cloudflare</span><span>GitHub Actions</span>
+        </div>
+        <p style="margin-top:1.25rem">Web uygulaması ve veri işi aynı kod tabanında, ayrı servisler olarak çalışıyor. Sayfalar arama motorları ve yapay zekâ arama araçları için yapılandırılmış veriyle (schema.org) işaretleniyor.</p>
+      </section>
+
+      <div class="cta">
+        <h2>Verisi dağınık bir işiniz mi var?</h2>
+        <p>Fiyat listeleri, stok, tarifeler ya da ilanlar: farklı kaynaklardan gelen veriyi otomatik toplayan ve kullanıcıya anlaşılır sunan sistemler kuruyoruz.</p>
+        <div class="buttons">
+          <a class="btn btn-gold" href="/#contact">Projenizi anlatın</a>
+          <a class="btn btn-line" href="https://arabavakti.com" target="_blank" rel="noopener">Araba Vakti'yi inceleyin ↗</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 topqara</span>
+      <span><a href="/gizlilik-politikasi.html">Gizlilik Politikası</a><a href="/cerez-politikasi.html">Çerez Politikası</a><a href="/kvkk-aydinlatma.html">KVKK</a></span>
+    </div>
+  </footer>
+</body>
+</html>

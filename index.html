@@ -788,6 +788,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: left top;
       transition: transform 0.4s;
     }
 
@@ -797,6 +798,29 @@
 
     .reference-content {
       padding: 1.75rem;
+    }
+
+    .reference-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .reference-link {
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+
+    .reference-link:hover {
+      color: var(--gold-light);
+    }
+
+    .reference-link-muted {
+      color: var(--gray-light);
+      font-weight: 500;
     }
 
     .reference-tag {
@@ -1276,12 +1300,12 @@
         
         <div class="hero-stats">
           <div class="stat">
-            <span class="stat-number">50+</span>
-            <span class="stat-label" data-tr="Tamamlanan Proje" data-en="Completed Projects">Tamamlanan Proje</span>
+            <span class="stat-number">3</span>
+            <span class="stat-label" data-tr="Yayındaki Proje" data-en="Live Projects">Yayındaki Proje</span>
           </div>
           <div class="stat">
-            <span class="stat-number">4.9</span>
-            <span class="stat-label" data-tr="Müşteri Puanı" data-en="Customer Rating">Müşteri Puanı</span>
+            <span class="stat-number">Next.js</span>
+            <span class="stat-label" data-tr="Modern Altyapı" data-en="Modern Stack">Modern Altyapı</span>
           </div>
           <div class="stat">
             <span class="stat-number">7/24</span>
@@ -1551,8 +1575,58 @@
     </div>
   </section>
 
-  <!-- References Section - Mobile Apps -->
+  <!-- References Section -->
   <section class="references" id="references">
+    <div class="section-header">
+      <h2 data-tr="Referanslar" data-en="Our Work">Referanslar</h2>
+      <p data-tr="Yayında olan, canlı adresinden inceleyebileceğiniz işlerimiz" data-en="Live projects you can visit at their real addresses">Yayında olan, canlı adresinden inceleyebileceğiniz işlerimiz</p>
+    </div>
+    <div class="references-grid">
+      <article class="reference-card">
+        <div class="reference-image">
+          <img src="topqara-assets/ref-arabavakti.jpg" alt="Araba Vakti ana sayfası" width="1200" height="600" loading="lazy">
+        </div>
+        <div class="reference-content">
+          <span class="reference-tag" data-tr="Veri platformu" data-en="Data platform">Veri platformu</span>
+          <h3>Araba Vakti</h3>
+          <p data-tr="Türkiye'deki 340'tan fazla sıfır aracın fiyatını markaların resmî listelerinden günde iki kez okuyan karşılaştırma sitesi." data-en="Comparison site that reads the prices of 340+ new cars in Turkey from official brand lists twice a day.">Türkiye'deki 340'tan fazla sıfır aracın fiyatını markaların resmî listelerinden günde iki kez okuyan karşılaştırma sitesi.</p>
+          <div class="reference-links">
+            <a class="reference-link" href="/araba-vakti.html" data-tr="Vaka çalışmasını oku →" data-en="Read the case study →">Vaka çalışmasını oku →</a>
+            <a class="reference-link reference-link-muted" href="https://arabavakti.com" target="_blank" rel="noopener">arabavakti.com ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="reference-card">
+        <div class="reference-image">
+          <img src="topqara-assets/ref-tunahotels.jpg" alt="Tuna Hotels ana sayfası" width="1200" height="600" loading="lazy">
+        </div>
+        <div class="reference-content">
+          <span class="reference-tag" data-tr="Otel · Kurumsal" data-en="Hotel · Corporate">Otel · Kurumsal</span>
+          <h3>Tuna Hotels</h3>
+          <p data-tr="Çanakkale'deki iki butik otel için Türkçe, İngilizce ve Bulgarca kurumsal web sitesi." data-en="Turkish, English and Bulgarian website for two boutique hotels in Çanakkale.">Çanakkale'deki iki butik otel için Türkçe, İngilizce ve Bulgarca kurumsal web sitesi.</p>
+          <div class="reference-links">
+            <a class="reference-link reference-link-muted" href="https://tunahotels.com" target="_blank" rel="noopener">tunahotels.com ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="reference-card">
+        <div class="reference-image">
+          <img src="topqara-assets/ref-istanbulzumbafestival.jpg" alt="International Istanbul Zumba Festival ana sayfası" width="1200" height="600" loading="lazy">
+        </div>
+        <div class="reference-content">
+          <span class="reference-tag" data-tr="Etkinlik" data-en="Event">Etkinlik</span>
+          <h3>Istanbul Zumba Festival</h3>
+          <p data-tr="Uluslararası festival için iki dilli site; bilet ve katılımcı kaydı akışıyla." data-en="Bilingual site for an international festival, with ticketing and attendee sign-up.">Uluslararası festival için iki dilli site; bilet ve katılımcı kaydı akışıyla.</p>
+          <div class="reference-links">
+            <a class="reference-link reference-link-muted" href="https://www.istanbulzumbafestival.com" target="_blank" rel="noopener">istanbulzumbafestival.com ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- References Section - Mobile Apps -->
+  <section class="references" id="mobile-references" style="padding-top: 4rem;">
     <div class="section-header">
       <h2 data-tr="Mobil Uygulama Referansları" data-en="Mobile App References">Mobil Uygulama Referansları</h2>
       <p data-tr="iOS ve Android platformları için geliştirdiğimiz uygulamalar" data-en="Applications we developed for iOS and Android platforms">iOS ve Android platformları için geliştirdiğimiz uygulamalar</p>
@@ -1629,83 +1703,6 @@
     </div>
   </section>
 
-  <!-- References Section - Web Sites -->
-  <section class="references" id="web-references" style="padding-top: 4rem;">
-    <div class="section-header">
-      <h2 data-tr="Web Sitesi Referansları" data-en="Website References">Web Sitesi Referansları</h2>
-      <p data-tr="Modern web teknolojileriyle geliştirdiğimiz web siteleri ve uygulamalar" data-en="Websites and applications we developed with modern web technologies">Modern web teknolojileriyle geliştirdiğimiz web siteleri ve uygulamalar</p>
-    </div>
-    <div class="references-filter">
-      <button class="filter-btn active" onclick="filterWebReferences('all')" data-tr="Tümü" data-en="All">Tümü</button>
-      <button class="filter-btn" onclick="filterWebReferences('corporate')" data-tr="Kurumsal" data-en="Corporate">Kurumsal</button>
-      <button class="filter-btn" onclick="filterWebReferences('ecommerce')" data-tr="E-Ticaret" data-en="E-Commerce">E-Ticaret</button>
-      <button class="filter-btn" onclick="filterWebReferences('landing')">Landing Page</button>
-      <button class="filter-btn" onclick="filterWebReferences('dashboard')">Dashboard</button>
-    </div>
-    <div class="references-grid" id="web-references-grid">
-      <div class="reference-card" data-category="landing">
-        <div class="reference-image">
-          <img src="topqara-assets/web-emlakpro.jpg" alt="EmlakPro - Gayrimenkul platformu" loading="lazy">
-        </div>
-        <div class="reference-content">
-          <span class="reference-tag">Landing Page</span>
-          <h3>EmlakPro</h3>
-          <p data-tr="Gayrimenkul listeleme ve arama platformu" data-en="Real estate listing and search platform">Gayrimenkul listeleme ve arama platformu</p>
-        </div>
-      </div>
-      <div class="reference-card" data-category="corporate">
-        <div class="reference-image">
-          <img src="topqara-assets/web-atlasholding.jpg" alt="Atlas Şirket Plus - Kurumsal web sitesi" loading="lazy">
-        </div>
-        <div class="reference-content">
-          <span class="reference-tag" data-tr="Kurumsal" data-en="Corporate">Kurumsal</span>
-          <h3 data-tr="Atlas Şirket Plus" data-en="Atlas Company Plus">Atlas Şirket Plus</h3>
-          <p data-tr="Kurumsal web sitesi ve yönetim paneli" data-en="Corporate website and management panel">Kurumsal web sitesi ve yönetim paneli</p>
-        </div>
-      </div>
-      <div class="reference-card" data-category="ecommerce">
-        <div class="reference-image">
-          <img src="topqara-assets/web-modavitrin.jpg" alt="Moda Plus - E-Ticaret sitesi" loading="lazy">
-        </div>
-        <div class="reference-content">
-          <span class="reference-tag" data-tr="E-Ticaret" data-en="E-Commerce">E-Ticaret</span>
-          <h3 data-tr="Moda Plus" data-en="Fashion Plus">Moda Plus</h3>
-          <p data-tr="Online giyim mağazası ve ödeme sistemi" data-en="Online clothing store and payment system">Online giyim mağazası ve ödeme sistemi</p>
-        </div>
-      </div>
-      <div class="reference-card" data-category="landing">
-        <div class="reference-image">
-          <img src="topqara-assets/web-startupx.jpg" alt="StartupX - Startup lansman sayfası" loading="lazy">
-        </div>
-        <div class="reference-content">
-          <span class="reference-tag">Landing Page</span>
-          <h3>StartupX</h3>
-          <p data-tr="Startup lansman ve yatırımcı tanıtım sayfası" data-en="Startup launch and investor presentation page">Startup lansman ve yatırımcı tanıtım sayfası</p>
-        </div>
-      </div>
-      <div class="reference-card" data-category="dashboard">
-        <div class="reference-image">
-          <img src="topqara-assets/web-analyticspro.jpg" alt="Analytics Pro - Dashboard" loading="lazy">
-        </div>
-        <div class="reference-content">
-          <span class="reference-tag">Dashboard</span>
-          <h3>Analytics Pro</h3>
-          <p data-tr="Veri analizi ve raporlama dashboard'u" data-en="Data analysis and reporting dashboard">Veri analizi ve raporlama dashboard'u</p>
-        </div>
-      </div>
-      <div class="reference-card" data-category="corporate">
-        <div class="reference-image">
-          <img src="topqara-assets/web-insaatplus.jpg" alt="İnşaatPlus - Proje yönetimi" loading="lazy">
-        </div>
-        <div class="reference-content">
-          <span class="reference-tag" data-tr="Kurumsal" data-en="Corporate">Kurumsal</span>
-          <h3>İnşaatPlus</h3>
-          <p data-tr="İnşaat firması portföy ve proje yönetimi" data-en="Construction company portfolio and project management">İnşaat firması portföy ve proje yönetimi</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- About Section -->
   <section class="about" id="about">
     <div class="about-container">
@@ -1716,19 +1713,19 @@
       <p data-tr="topqara ismindeki 'p' ve 'q' harfleri, yatay eksende birbirinin ayna görüntüsüdür. Bu simetri, bizim yazılım yaklaşımımızı temsil eder: Her iki platformda (iOS ve Android) mükemmel denge, tutarlı kalite ve aynı premium deneyim." data-en="The letters 'p' and 'q' in the name topqara are mirror images of each other on the horizontal axis. This symmetry represents our software approach: perfect balance on both platforms (iOS and Android), consistent quality and the same premium experience.">topqara ismindeki 'p' ve 'q' harfleri, yatay eksende birbirinin ayna görüntüsüdür. Bu simetri, bizim yazılım yaklaşımımızı temsil eder: Her iki platformda (iOS ve Android) mükemmel denge, tutarlı kalite ve aynı premium deneyim.</p>
       <div class="about-features">
         <div class="about-feature">
-          <div class="number">50+</div>
+          <div class="number">3</div>
           <h4 data-tr="Proje" data-en="Projects">Proje</h4>
-          <p data-tr="Başarıyla tamamlanan projeler" data-en="Successfully completed projects">Başarıyla tamamlanan projeler</p>
+          <p data-tr="Yayında, canlı adresleriyle" data-en="Live, at their real addresses">Yayında, canlı adresleriyle</p>
         </div>
         <div class="about-feature">
-          <div class="number">4.9</div>
-          <h4 data-tr="Puan" data-en="Rating">Puan</h4>
-          <p data-tr="Müşteri memnuniyeti ortalaması" data-en="Average customer satisfaction">Müşteri memnuniyeti ortalaması</p>
+          <div class="number">3</div>
+          <h4 data-tr="Dil" data-en="Languages">Dil</h4>
+          <p data-tr="Türkçe, İngilizce ve Bulgarca siteler" data-en="Sites in Turkish, English and Bulgarian">Türkçe, İngilizce ve Bulgarca siteler</p>
         </div>
         <div class="about-feature">
-          <div class="number">3+</div>
-          <h4 data-tr="Yıl" data-en="Years">Yıl</h4>
-          <p data-tr="Sektör deneyimi" data-en="Industry experience">Sektör deneyimi</p>
+          <div class="number">2×</div>
+          <h4 data-tr="Günde" data-en="A Day">Günde</h4>
+          <p data-tr="Otomatik veri güncellemesi (Araba Vakti)" data-en="Automatic data updates (Araba Vakti)">Otomatik veri güncellemesi (Araba Vakti)</p>
         </div>
       </div>
     </div>
@@ -1883,7 +1880,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-copy">© 2024 topqara. <span data-tr="Tüm hakları saklıdır." data-en="All rights reserved.">Tüm hakları saklıdır.</span></p>
+      <p class="footer-copy">© 2026 topqara. <span data-tr="Tüm hakları saklıdır." data-en="All rights reserved.">Tüm hakları saklıdır.</span></p>
       <div class="footer-social">
         <a href="#" title="LinkedIn">in</a>
         <a href="#" title="Twitter">X</a>
@@ -1904,33 +1901,15 @@
   <button class="scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Yukarı Çık">↑</button>
 
   <script>
-    // References Filter
+    // Mobile References Filter
     function filterReferences(category) {
-      const section = document.getElementById('references');
+      const section = document.getElementById('mobile-references');
       const cards = section.querySelectorAll('.reference-card');
       const buttons = section.querySelectorAll('.filter-btn');
-      
-      buttons.forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
-      
-      cards.forEach(card => {
-        if (category === 'all' || card.dataset.category === category) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
 
-    // Web References Filter
-    function filterWebReferences(category) {
-      const section = document.getElementById('web-references');
-      const cards = section.querySelectorAll('.reference-card');
-      const buttons = section.querySelectorAll('.filter-btn');
-      
       buttons.forEach(btn => btn.classList.remove('active'));
       event.target.classList.add('active');
-      
+
       cards.forEach(card => {
         if (category === 'all' || card.dataset.category === category) {
           card.style.display = 'block';
