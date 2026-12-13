@@ -143,17 +143,16 @@
     <div class="wrap narrow">
       <section class="block">
         <h2>Sorun: veri dağınık ve her ay değişiyor</h2>
-        <p>Markalar fiyat listelerini her ay, bazen ay içinde birkaç kez güncelliyor. Bunu her biri kendi biçiminde yapıyor: kimi PDF yayımlıyor, kimi web sayfasında tablo gösteriyor, kimi XML ya da bir fiyat uygulaması kullanıyor. Kampanyalar ayrı sayfalarda, teknik değerler broşürlerde duruyor.</p>
+        <p>Markalar fiyat listelerini her ay, bazen ay içinde birkaç kez güncelliyor. Her marka bunu kendi biçiminde ve farklı yerlerde yayımlıyor; fiyat, kampanya ve teknik değer çoğu zaman ayrı ayrı yerlerde duruyor.</p>
         <p>Kırk markayı elle takip etmek hem hata üretir hem de sürdürülemez. Hedefimiz baştan belliydi: <strong>siteye elle veri girilmeyecek</strong>, her sayı bir resmî kaynağa dayanacak ve kaynağı görünür olacak.</p>
       </section>
 
       <section class="block">
-        <h2>Çözüm: her marka için ayrı okuyucu, günde iki kez çalışan veri işi</h2>
+        <h2>Çözüm: günde iki kez kendini güncelleyen veri altyapısı</h2>
         <ul>
-          <li><strong>Marka okuyucuları.</strong> Her marka için o markanın biçimini anlayan ayrı bir okuyucu yazdık. Fiyat listesi, kampanya sayfası ve broşür kendi biçiminde okunuyor, tek ortak veri modeline çevriliyor.</li>
-          <li><strong>Zamanlanmış veri işi.</strong> Okuyucular günde iki kez sunucuda çalışıyor. Değişen her fiyat kaydediliyor, böylece her versiyonun fiyat geçmişi kendiliğinden oluşuyor.</li>
-          <li><strong>Bozulunca susmak yerine haber vermek.</strong> Bir kaynak geçici olarak boş gelirse, ay sonunda "liste güncelleniyor" sayfası gibi, veri işi eldeki doğru fiyatların üzerine yazmıyor. Durum bir kontrol kuyruğuna düşüyor, kaynak düzelince kayıt kendiliğinden kapanıyor.</li>
-          <li><strong>Erişimi kısıtlı kaynaklar.</strong> Sunucudan okunmasına izin vermeyen birkaç kaynak, ayda iki kez çalışan zamanlanmış bir tarayıcı turuyla kaydediliyor ve aynı yoldan işleniyor.</li>
+          <li><strong>Tek ortak veri modeli.</strong> Kırk markanın farklı biçimlerdeki fiyat, kampanya ve teknik verisi aynı modele çevriliyor; böylece her model her modelle karşılaştırılabiliyor.</li>
+          <li><strong>Zamanlanmış güncelleme.</strong> Resmî kaynaklar günde iki kez kontrol ediliyor. Değişen her fiyat kaydediliyor, böylece her versiyonun fiyat geçmişi kendiliğinden oluşuyor.</li>
+          <li><strong>Bozulunca susmak yerine haber vermek.</strong> Bir kaynak geçici olarak boş ya da eksik gelirse eldeki doğru fiyatların üzerine yazılmıyor. Sorun yönetim paneline düşüyor, kaynak düzelince kendiliğinden kapanıyor.</li>
         </ul>
       </section>
 

@@ -143,17 +143,16 @@
     <div class="wrap narrow">
       <section class="block">
         <h2>The problem: scattered data that changes every month</h2>
-        <p>Brands update their price lists every month, sometimes several times a month, and each in its own format: some publish PDFs, some show a table on a web page, others use XML or a pricing app. Campaigns live on separate pages and specs in brochures.</p>
+        <p>Brands update their price lists every month, sometimes several times a month, each in its own format and in different places; prices, campaigns and specs are often published separately.</p>
         <p>Following forty brands by hand is error-prone and cannot be sustained. The goal was clear from day one: <strong>no data is entered by hand</strong>, and every number rests on an official source that is shown to the reader.</p>
       </section>
 
       <section class="block">
-        <h2>The solution: one reader per brand and a data job that runs twice a day</h2>
+        <h2>The solution: a data platform that updates itself twice a day</h2>
         <ul>
-          <li><strong>Brand readers.</strong> We wrote a separate reader for each brand that understands its format. Price lists, campaign pages and brochures are read as published and mapped into one shared data model.</li>
-          <li><strong>Scheduled data job.</strong> The readers run on the server twice a day. Every price change is recorded, so each version builds up its own price history.</li>
-          <li><strong>Flag problems instead of failing silently.</strong> If a source comes back empty for a while, such as a month-end "list being updated" page, the job does not overwrite the correct prices it already has. The case goes to a review queue and closes by itself once the source is back.</li>
-          <li><strong>Restricted sources.</strong> A few sources that cannot be read from a server are captured by a scheduled browser run twice a month and processed the same way.</li>
+          <li><strong>One shared data model.</strong> Prices, campaigns and specs from forty brands in different formats are mapped into the same model, so any car can be compared with any other.</li>
+          <li><strong>Scheduled updates.</strong> Official sources are checked twice a day. Every price change is recorded, so each version builds up its own price history.</li>
+          <li><strong>Flag problems instead of failing silently.</strong> If a source comes back empty or incomplete, the correct prices already on file are never overwritten. The issue lands in the admin panel and closes by itself once the source is back.</li>
         </ul>
       </section>
 
